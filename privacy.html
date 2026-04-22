@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Политика конфиденциальности — ЦенаДня</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#E8590C;--p2:#FF8C00;--bg:#0F0800;--surf:#181000;--text:#F0F0FF;--muted:#8080A0;--bdr:rgba(255,255,255,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--p);text-decoration:underline;text-underline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0F0800CC;backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);padding:0 5vw;display:flex;align-items:center;gap:16px;height:64px}
+.nav-logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo-box{width:30px;height:30px;background:linear-gradient(135deg,var(--p),var(--p2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.back{font-size:13px;color:var(--muted);text-decoration:none;margin-left:auto}
+.back:hover{color:var(--text)}
+.page{max-width:720px;margin:0 auto;padding:100px 24px 80px}
+.page-title{font-size:clamp(26px,4vw,40px);font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.page-meta{font-size:13px;color:var(--muted);margin-bottom:44px}
+.highlight{background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:18px 22px;margin:22px 0}
+.highlight p{margin:0;font-size:14.5px;line-height:1.65}
+h2{font-size:18px;font-weight:700;margin:34px 0 11px}
+p{font-size:14.5px;line-height:1.75;color:var(--muted);margin-bottom:12px}
+ul{padding-left:20px;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+li{font-size:14.5px;line-height:1.65;color:var(--muted)}
+.contact{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:22px;margin-top:36px}
+.contact h3{font-size:15.5px;font-weight:700;margin-bottom:7px}
+.contact p{font-size:13.5px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--bdr);padding:26px 24px;text-align:center;font-size:12.5px;color:var(--muted);max-width:720px;margin:0 auto}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><div class="logo-box">📉</div>ЦенаДня</a>
+  <a class="back" href="index.html">← На главную</a>
+</nav>
+<div class="page">
+  <div class="page-title">Политика конфиденциальности</div>
+  <div class="page-meta">Последнее обновление: 1 января 2025 г.</div>
+  <div class="highlight"><p>🔒 <strong>Коротко:</strong> ЦенаДня не собирает, не хранит и не передаёт ваши личные данные на наши серверы. Всё остаётся в вашем браузере.</p></div>
+  <h2>1. Общие положения</h2>
+  <p>Настоящая политика описывает, как Chrome-расширение ЦенаДня обрабатывает информацию при использовании.</p>
+  <h2>2. Данные, которые мы НЕ собираем</h2>
+  <p>Расширение не собирает: личную информацию, историю браузера, платёжные данные, пароли или учётные данные.</p>
+  <h2>3. Локальное хранение</h2>
+  <p>В хранилище браузера (chrome.storage.local) сохраняются только настройки расширения и статус подписки. Эти данные не передаются на наши серверы.</p>
+  <h2>4. Передача данных</h2><p>Расширение считывает название товара и текущую цену со страниц маркетплейсов исключительно для построения графика истории цен. Эти данные хранятся только локально в браузере пользователя и никогда не передаются на внешние серверы.</p>
+  <h2>5. Разрешения расширения</h2>
+  <ul><li><strong>activeTab</strong> — Для считывания цены с текущей страницы товара</li>
+<li><strong>storage</strong> — Для хранения истории цен и настроек локально</li>
+<li><strong>scripting</strong> — Для встраивания виджета с графиком на страницу товара</li>
+<li><strong>alarms</strong> — Для периодической проверки цен в вишлисте (Pro)</li>
+<li><strong>notifications</strong> — Для уведомлений о снижении цены (Pro)</li></ul>
+  <h2>6. Дети</h2>
+  <p>Расширение не предназначено для лиц младше 13 лет.</p>
+  <h2>7. Изменения</h2>
+  <p>Актуальная версия политики всегда доступна на этой странице.</p>
+  <h2>8. Контакты</h2>
+  <div class="contact">
+    <h3>Вопросы по конфиденциальности</h3>
+    <p>Email: <a href="mailto:osumidohiz335@gmail.com">osumidohiz335@gmail.com</a><br>Поддержка: <a href="support.html">страница поддержки</a></p>
+  </div>
+</div>
+<footer>© 2025 ЦенаДня &nbsp;·&nbsp; <a href="index.html" style="color:inherit">Главная</a> &nbsp;·&nbsp; <a href="support.html" style="color:inherit">Поддержка</a></footer>
+</body>
+</html>

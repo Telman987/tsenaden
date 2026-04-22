@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЦенаДня — Реальная история цен на Wildberries и Ozon</title>
+<meta name="description" content="Видите скидку 70%? Проверьте, не подняли ли цену неделю назад. ЦенаДня показывает реальную историю цен прямо на странице товара.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#E8590C;--p2:#FF8C00;--bg:#0F0800;--surf:#181000;--text:#F0F0FF;--muted:#8080A0;--bdr:rgba(255,255,255,.08);--card:rgba(255,255,255,.05)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0F0800CC;backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}
+.logo-box{width:32px;height:32px;background:linear-gradient(135deg,var(--p),var(--p2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--text);transition:.15s}
+.nav-cta{background:var(--p);color:#fff;padding:9px 20px;border-radius:9px;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:.18s}
+.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 5vw 60px}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(var(--p-rgb,0,0,0),.1);border:1px solid rgba(0,0,0,.1);border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--p);margin-bottom:24px;background:rgba(128,128,128,.1);border-color:rgba(128,128,128,.2)}
+h1{font-size:clamp(34px,5vw,60px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--p)}
+.hero-desc{font-size:17px;line-height:1.65;color:var(--muted);margin-bottom:32px}
+.btn-primary{background:var(--p);color:#fff;padding:15px 30px;border-radius:11px;font-size:14.5px;font-weight:700;border:none;cursor:pointer;transition:.18s;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(128,128,128,.08);color:var(--text);border:1px solid var(--bdr);padding:13px 26px;border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s}
+.btn-ghost:hover{background:rgba(128,128,128,.14)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.meta-row{display:flex;gap:18px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.hero-right{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.hf{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:10px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:10px}
+.trust{padding:40px 5vw;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+.trust-item{text-align:center}
+.trust-n{font-size:34px;font-weight:900;color:var(--p)}
+.trust-l{font-size:12.5px;color:var(--muted);margin-top:4px}
+section{padding:90px 5vw}
+.s-inner{max-width:1100px;margin:0 auto}
+.s-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:12px}
+.s-title{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.s-sub{font-size:17px;color:var(--muted);line-height:1.65;max-width:520px;margin-bottom:50px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feat{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:24px;transition:.2s}
+.feat:hover{border-color:var(--p);transform:translateY(-3px)}
+.feat-icon{font-size:26px;margin-bottom:14px}
+.feat-title{font-size:15.5px;font-weight:700;margin-bottom:7px}
+.feat-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.pricing{padding:90px 5vw;background:var(--surf)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px;margin:50px auto 0;text-align:left}
+.plan{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:28px}
+.plan.hot{border-color:var(--p)}
+.plan-name{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.plan-price{font-size:38px;font-weight:900}
+.plan-price span{font-size:16px;color:var(--muted);font-weight:400}
+.plan-period{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.plan-div{height:1px;background:var(--bdr);margin-bottom:18px}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;font-size:13px;color:var(--muted)}
+.plan-list li{display:flex;gap:8px;align-items:flex-start}
+.plan-list li.on{color:var(--text)}
+.ok{color:#22c55e}.no{opacity:.3}
+.plan-btn{width:100%;padding:13px;border-radius:9px;border:none;font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;font-family:'Outfit',sans-serif}
+.plan-btn.free{background:rgba(128,128,128,.1);color:var(--text);border:1px solid var(--bdr)}
+.plan-btn.free:hover{background:rgba(128,128,128,.16)}
+.plan-btn.paid{background:var(--p);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.plan-btn.paid:hover{opacity:.9;transform:translateY(-1px)}
+.faq-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
+.faq-item{background:var(--card);border:1px solid var(--bdr);border-radius:11px;overflow:hidden}
+.faq-q{padding:17px 20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.faq-q:hover{background:rgba(128,128,128,.05)}
+.faq-arrow{color:var(--p);font-size:16px;transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{padding:0 20px;font-size:13.5px;line-height:1.75;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s}
+.faq-item.open .faq-a{max-height:300px;padding:0 20px 16px}
+.cta-final{text-align:center;padding:110px 5vw}
+.cta-final h2{font-size:clamp(28px,5vw,52px);font-weight:900;letter-spacing:-.02em;margin-bottom:14px}
+.cta-final p{font-size:16px;color:var(--muted);margin-bottom:32px}
+footer{padding:32px 5vw;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:12px}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:36px}.plans{grid-template-columns:1fr}.nav-links{display:none}.trust{gap:28px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><div class="logo-box">📉</div>ЦенаДня</div>
+  <div class="nav-links"><a href="#features">Возможности</a><a href="#pricing">Тарифы</a><a href="support.html">Поддержка</a></div>
+  <button class="nav-cta" onclick="window.open('https://chrome.google.com/webstore','_blank')">Установить бесплатно</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="badge">🔥 Детектор фейковых скидок</div>
+      <h1>Реальная <em>история цен на Wildberries и Ozon</em></h1>
+      <p class="hero-desc">Видите скидку 70%? Проверьте, не подняли ли цену неделю назад. ЦенаДня показывает реальную историю цен прямо на странице товара.</p>
+      <div class="cta-row">
+        <button class="btn-primary" onclick="window.open('https://chrome.google.com/webstore','_blank')">Установить бесплатно</button>
+        <a href="#pricing" class="btn-ghost">Посмотреть тарифы →</a>
+      </div>
+      <div class="meta-row"><span>✅ Без регистрации</span><span>🔒 Данные не собираются</span><span>⚡ Установка 30 сек</span></div>
+    </div>
+    <div class="hero-right">
+      <div class="hf">📊 График цены за 30 дней</div>
+<div class="hf">⚠️ Детектор фейковых акций</div>
+<div class="hf">❤️ Вишлист с алертами</div>
+<div class="hf">🛒 WB + Ozon + Яндекс</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div class="trust-n">4.9★</div><div class="trust-l">Рейтинг Chrome Store</div></div>
+  <div class="trust-item"><div class="trust-n">30 сек</div><div class="trust-l">Время установки</div></div>
+  <div class="trust-item"><div class="trust-n">100%</div><div class="trust-l">Локальное хранение</div></div>
+</div>
+
+<section id="features">
+  <div class="s-inner">
+    <div class="s-tag">Возможности</div>
+    <div class="s-title">Что умеет ЦенаДня</div>
+    <p class="s-sub">Всё, что нужно для эффективной работы.</p>
+    <div class="feats"><div class="feat"><div class="feat-icon">📊</div><div class="feat-title">График на странице</div><div class="feat-desc">Интерактивный график изменения цены встраивается прямо на страницу товара без лишних кликов.</div></div>
+<div class="feat"><div class="feat-icon">⚠️</div><div class="feat-title">Детектор скидок</div><div class="feat-desc">Автоматически выявляет, когда цена была искусственно завышена перед распродажей.</div></div>
+<div class="feat"><div class="feat-icon">❤️</div><div class="feat-title">Вишлист</div><div class="feat-desc">Добавляйте товары в список и получайте уведомление при снижении цены.</div></div>
+<div class="feat"><div class="feat-icon">🛒</div><div class="feat-title">3 маркетплейса</div><div class="feat-desc">Wildberries, Ozon и Яндекс.Маркет — всё в одном расширении.</div></div>
+<div class="feat"><div class="feat-icon">📈</div><div class="feat-title">Статистика</div><div class="feat-desc">Минимальная, максимальная и текущая цена за выбранный период.</div></div>
+<div class="feat"><div class="feat-icon">🔒</div><div class="feat-title">Конфиденциальность</div><div class="feat-desc">Данные хранятся только в вашем браузере. Никакой слежки.</div></div></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="s-inner" style="text-align:center">
+    <div class="s-tag">Тарифы</div>
+    <div class="s-title">Начните бесплатно</div>
+    <p class="s-sub" style="margin:0 auto">Бесплатная версия уже мощная. Pro — когда нужен максимум.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Бесплатно</div>
+        <div class="plan-price">0 ₽</div>
+        <div class="plan-period">навсегда бесплатно</div>
+        <div class="plan-div"></div>
+        <ul class="plan-list"><li class="on"><span class="ok">✓</span> История цен за 30 дней</li>
+<li class="on"><span class="ok">✓</span> Детектор фейковых скидок</li>
+<li class="on"><span class="ok">✓</span> Вишлист до 10 товаров</li>
+<li class="on"><span class="ok">✓</span> Wildberries + Ozon</li></ul>
+        <button class="plan-btn free" onclick="window.open('https://chrome.google.com/webstore','_blank')">Установить бесплатно</button>
+      </div>
+      <div class="plan hot">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">299 ₽<span>/мес</span></div>
+        <div class="plan-period">7 дней бесплатно</div>
+        <div class="plan-div"></div>
+        <ul class="plan-list"><li class="on"><span class="ok">✓</span> <strong>История за 180 дней</strong></li>
+<li class="on"><span class="ok">✓</span> <strong>Безлимитный вишлист</strong></li>
+<li class="on"><span class="ok">✓</span> <strong>Push-уведомления</strong></li>
+<li class="on"><span class="ok">✓</span> <strong>Яндекс.Маркет</strong></li>
+<li class="on"><span class="ok">✓</span> <strong>Экспорт данных</strong></li></ul>
+        <button class="plan-btn paid">Начать бесплатно →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="s-inner">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="s-tag">FAQ</div>
+      <div class="s-title">Частые вопросы</div>
+    </div>
+    <div class="faq-list"><div class="faq-item">
+        <div class="faq-q">Как узнать, реальная ли скидка?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Откройте товар на Wildberries или Ozon — расширение автоматически загрузит историю цен и покажет вердикт: реальная скидка или фейковая.</div>
+      </div>
+<div class="faq-item">
+        <div class="faq-q">Почему в бесплатной версии 30 дней?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">30 дней достаточно для большинства покупок. 180 дней истории нужны для сезонных товаров и техники — это Pro-функция.</div>
+      </div>
+<div class="faq-item">
+        <div class="faq-q">Работает на Яндекс.Маркет?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Базовая поддержка есть в бесплатной версии. Полная интеграция с Яндекс.Маркет — в Pro.</div>
+      </div>
+<div class="faq-item">
+        <div class="faq-q">Как работают Push-уведомления?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Добавьте товар в вишлист и укажите целевую цену. Расширение проверит цену раз в 6 часов и уведомит вас.</div>
+      </div></div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <h2>Попробуйте прямо сейчас</h2>
+  <p>Установка занимает 30 секунд. Кредитная карта не нужна.</p>
+  <button class="btn-primary" style="font-size:16px;padding:17px 36px" onclick="window.open('https://chrome.google.com/webstore','_blank')">Добавить в Chrome — бесплатно</button>
+</section>
+
+<footer>
+  <strong style="color:var(--text)">📉 ЦенаДня</strong>
+  <div style="display:flex;gap:22px"><a href="privacy.html" style="color:inherit">Конфиденциальность</a><a href="support.html" style="color:inherit">Поддержка</a></div>
+  <span>© 2025 ЦенаДня</span>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
